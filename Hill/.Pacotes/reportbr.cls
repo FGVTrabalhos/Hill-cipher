@@ -223,7 +223,7 @@
 			\@autortres\par \@autorquatro\par
 			\vspace*{4.3cm}\par
 			\textbf{\MakeUppercase\@titulo}\@subtitulo\par
-			\vfill \@local\\ \data
+			\vfill \@local \par \data
 		\end{center}
 	\end{titlepage}
 	\newpage
@@ -241,7 +241,7 @@
 			\vspace*{0.5cm}\par
 			\@orientador\par
 			\@coorientador}}\par
-			\vfill	\@local\\ \data
+			\vfill	\@local \par \data
 		\end{center}
 	\endgroup
 	\newpage
