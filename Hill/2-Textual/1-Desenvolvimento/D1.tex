@@ -1,6 +1,16 @@
 \chapter{Funcionamento}
 
+Como a cifra é simétrica, essa chave deve ser compartilhada com o receptor da mensagem.
+
 \section{Criptografando uma mensagem}
+
+Considere que se deseja criptografar mensagens em blocos de $n$ caracteres vindos de um alfabeto de tamanho $m$.
+No algoritmo de Hill, primeiro se escolhe uma matriz $K \in GL_n(\mathbb{Z}_m)$ que será a chave da criptografia. 
+Assim, dado uma mensagem $C$, ela deve ser, primeiramente, convertida para $\mathbb{Z}_m ^{|C|}$ e, então, dividida em blocos de tamanho $n$ (assim, tem-se $\left\lceil\frac{|C|}{n}\right\rceil$ mensagens).
+Cada bloco $c_i \in \mathbb Z_m^n$ será mapeado para $Kc_i$, e então o conjunto é enviado ao receptor da mensagem.
 
 
 \section{Descriptografando a mensagem}
+
+O receptor, que possui a matriz $K$, deve calcular $K^{-1}$ para que assim consiga descriptografar os blocos. Para isso, pode-se usar eliminação na matriz $K :: I_n$, tomando cuidado para apenas fazer multiplicação nas linhas por números que possuam inverso em $\mathbb{Z}_m$.
+Conseguindo essa inversa, basta realizar a operação $Kc_i \mapsto K^{-1} Kc_i$. Com isso temos se consegue a mensagem original novamente.
