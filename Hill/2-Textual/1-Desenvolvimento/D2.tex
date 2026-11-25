@@ -1,9 +1,31 @@
 \section{Ataques}
 
+Apesar de ocultar frequências de letras isoladas, a cifra de Hill é inteiramente linear sobre $\mathbb{Z}_m$, o que a torna vulnerável a diferentes estratégias de criptoanálise:
+
 \begin{enumerate}
-    \item Ataque de força bruta
-    \item Ataque de texto 
-    \item Dividir e conquistar
-    
+    \item \textbf{Ataque de força bruta:} consiste em testar exaustivamente todas as matrizes chave válidas até encontrar aquela que decifra a mensagem em um texto inteligível.
+    \begin{itemize}
+        \item \emph{Como é feito:} o atacante enumera as matrizes $K \in \mathbb{M}^{n \times n}(\mathbb{Z}_m)$ que satisfazem $\operatorname{mdc}(\det(K), m) = 1$. Para cada candidata, calcula-se $K^{-1} \bmod m$, aplica-se $f^{-1}. \circ K^{-1} \circ f.(C)$ a um trecho inicial do texto cifrado e verifica-se se o resultado apresenta palavras válidas ou perfil estatístico compatível com o idioma. Quando $m = p$ é primo, o total de chaves possíveis é $|\mathrm{GL}_n(\mathbb{Z}_p)| = \prod_{i=0}^{n-1}(p^n - p^i) \approx p^{n^2}$, tornando esse ataque praticável apenas para valores muito pequenos de $n$ e $m$.
+    \end{itemize}
+
+    \item \textbf{Ataque de texto claro conhecido:} explora diretamente a linearidade da cifra quando o atacante dispõe de pares correspondentes de texto claro e texto cifrado (por exemplo, cabeçalhos padrão ou trechos conhecidos da mensagem).
+    \begin{itemize}
+        \item \emph{Como é feito:} suponha que o atacante conheça $n$ blocos de texto claro $p_1, \dots, p_n \in \mathbb{Z}_m^n$ e seus respectivos blocos cifrados $c_1, \dots, c_n \in \mathbb{Z}_m^n$. Dispondo esses vetores como colunas das matrizes $P, C \in \mathbb{M}^{n \times n}(\mathbb{Z}_m)$, a cifragem satisfaz a equação matricial:
+        \[
+        C \equiv K P \pmod{m}.
+        \]
+        Se $\operatorname{mdc}(\det(P), m) = 1$, a matriz $P$ é invertível em $\mathbb{Z}_m$ e o atacante recupera exatamente a matriz chave por meio de:
+        \[
+        K \equiv C P^{-1} \pmod{m}.
+        \]
+        Caso as primeiras $n$ colunas conhecidas não formem uma matriz invertível módulo $m$, basta substituir colunas por outros blocos conhecidos até obter uma matriz $P$ não singular em $\mathbb{Z}_m$ (ou resolver o sistema linear modular por eliminação gaussiana).
+    \end{itemize}
+
+    \item \textbf{Dividir e conquistar:} é um ataque apenas com texto cifrado (\emph{ciphertext-only}) que reduz drasticamente o custo da busca exaustiva ao recuperar a matriz de decifragem $K^{-1}$ uma linha por vez, reduzindo a complexidade de $\mathcal{O}(m^{n^2})$ para $\mathcal{O}(n \cdot m^n)$.
+    \begin{itemize}
+        \item \emph{Como é feito:} observe que cada linha $w = (w_1, \dots, w_n) \in \mathbb{Z}_m^n$ de $K^{-1}$ atua de forma independente sobre as colunas $c^{(j)}$ da matriz cifrada $f.(C)$, produzindo a sequência de símbolos $u_j = w \cdot c^{(j)} \bmod m$ correspondente a uma única posição fixa dentro de cada bloco do texto claro. Como letras de um idioma natural não ocorrem com probabilidade uniforme, o atacante testa cada vetor não nulo $w \in \mathbb{Z}_m^n \setminus \{0\}$, calcula a sequência $(u_j)$ ao longo de todo o texto cifrado e mede o quanto sua distribuição empírica se aproxima das frequências esperadas do idioma (por exemplo, utilizando o teste qui-quadrado $\chi^2$ ou o Índice de Coincidência). Os $n$ vetores $w$ com melhor aderência estatística fornecem as linhas candidatas de $K^{-1}$; por fim, ajusta-se a permutação (e eventuais fatores escalares) entre essas linhas avaliando a verossimilhança de bigramas ou trigramas consecutivos no texto decifrado.
+    \end{itemize}
 \end{enumerate}
 
+% TODO: Inserir exemplo de ataque aqui.
+\paragraph{Exemplo} \textit{[Espaço reservado para exemplo de ataque à cifra de Hill.]}
