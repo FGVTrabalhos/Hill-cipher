@@ -6,7 +6,7 @@
 \DeclareOption{imakeidx}{\def\@imkidxpkg{\RequirePackage{imakeidx}}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{report}}
 \ProcessOptions\relax
-\LoadClass{report}
+\LoadClass{article}
 
 %=========================================================================================
 %pacotes
@@ -230,21 +230,21 @@
 
 	\bodygeometry
 
-	\begingroup
-		\linespread{1}\selectfont
-		\begin{center}
-			\@autorum\par \@autordois\par
-			\@autortres\par \@autorquatro\par
-			\vspace*{8cm} \MakeUppercase{\@titulo}\@subtitulo\par 
-			\vspace{1cm}\par
-			\hfill \normalsize {\parbox{8cm}{\footnotesize\@nota
-			\vspace*{0.5cm}\par
-			\@orientador\par
-			\@coorientador}}\par
-			\vfill	\@local \par \data
-		\end{center}
-	\endgroup
-	\newpage
+	% \begingroup
+	% 	\linespread{1}\selectfont
+	% 	\begin{center}
+	% 		\@autorum\par \@autordois\par
+	% 		\@autortres\par \@autorquatro\par
+	% 		\vspace*{8cm} \MakeUppercase{\@titulo}\@subtitulo\par 
+	% 		\vspace{1cm}\par
+	% 		\hfill \normalsize {\parbox{8cm}{\footnotesize\@nota
+	% 		\vspace*{0.5cm}\par
+	% 		\@orientador\par
+	% 		\@coorientador}}\par
+	% 		\vfill	\@local \par \data
+	% 	\end{center}
+	% \endgroup
+	% \newpage
 }
 %==================================================================
 \def\printdedicatoria{

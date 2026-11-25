@@ -1,16 +1,8 @@
-\chapter{Funcionamento}
+\section{Funcionamento}
 
-Como a cifra é simétrica, essa chave deve ser compartilhada com o receptor da mensagem.
+A cifra de Hill é do tipo simétrico, ou seja, ela funciona compartilhando a chave privada com o receptor da mensagem.
+O funcionamento geral é mapear os caracteres da mensagem para um anel $Z_m$ e, então, multiplicar o produto por uma matriz chave invertível. Para descriptografar, basta multiplicar pela inversa de modo a obter a mensagem original.
 
-\section{Criptografando uma mensagem}
+Considere o alfabeto $A$ de tamanho $m$, uma bijeção $f : A \to \mathbb{Z}_m$ e uma transformação linear invertível $K : \mathbb Z _m^n \to \mathbb Z _m^n$.
 
-Considere que se deseja criptografar mensagens em blocos de $n$ caracteres vindos de um alfabeto de tamanho $m$.
-No algoritmo de Hill, primeiro se escolhe uma matriz $K \in GL_n(\mathbb{Z}_m)$ que será a chave da criptografia. 
-Assim, dado uma mensagem $C$, ela deve ser, primeiramente, convertida para $\mathbb{Z}_m ^{|C|}$ e, então, dividida em blocos de tamanho $n$ (assim, tem-se $\left\lceil\frac{|C|}{n}\right\rceil$ mensagens).
-Cada bloco $c_i \in \mathbb Z_m^n$ será mapeado para $Kc_i$, e então o conjunto é enviado ao receptor da mensagem.
-
-
-\section{Descriptografando a mensagem}
-
-O receptor, que possui a matriz $K$, deve calcular $K^{-1}$ para que assim consiga descriptografar os blocos. Para isso, pode-se usar eliminação na matriz $K :: I_n$, tomando cuidado para apenas fazer multiplicação nas linhas por números que possuam inverso em $\mathbb{Z}_m$.
-Conseguindo essa inversa, basta realizar a operação $Kc_i \mapsto K^{-1} Kc_i$. Com isso temos se consegue a mensagem original novamente.
+Para criptografar uma mensagem $M \in A^{n'}$, primeiro se complementa $M$ para ter tamanho $n \times\lceil\frac {n'} n \rceil$ e, então, modifica-se para obter a matriz $M' \in \mathbb M ^{n \times\lceil\frac {n'} n \rceil}(A)$. Por fim, o texto criptografado é $f^{-1}. \circ K \circ f. (M')$. Para descriptografar a mensagem, basta realizar o processo inverso, isso é, Recebendo $C$, a mensagem descriptografada será $f^{-1}. \circ K^{-1} \circ f. (C)$.
