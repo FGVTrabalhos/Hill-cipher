@@ -1,8 +1,8 @@
 using AbstractAlgebra
 using DelimitedFiles
 
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ01,! "
-const ALPHABET_SIZE = length(ALPHABET) # 31 (primo)
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01,!?.- \n"
+const ALPHABET_SIZE = length(ALPHABET)
 
 const Fₚ = GF(ALPHABET_SIZE)
 const K = matrix(Fₚ,readdlm("imp/keymatrix.txt", Int))
@@ -13,8 +13,9 @@ const K⁻¹ = transpose(W_T)
 const K_cols = ncols(K)
 const K_rows = nrows(K)
 
+
 function char_to_elem(c::Char)
-    idx = findfirst(==(uppercase(c)), ALPHABET)
+    idx = findfirst(==(c), ALPHABET)
     isnothing(idx) && throw(ArgumentError("Caractere '$c' fora do alfabeto."))
     return Fₚ(idx - 1) # Mapeia para elementos de 0 a 30 em Fₚ
 end
@@ -25,6 +26,7 @@ function elem_to_char(x)::Char
     idx = Int(lift(x)) + 1
     return ALPHABET[idx]
 end
+
 
 function encript(msg::String)::String
     digits = [char_to_elem(c) for c in msg]
@@ -38,6 +40,7 @@ function encript(msg::String)::String
     return String(map(elem_to_char, v))
 end
 
+
 function decript(msg::String)::String
     digits = [char_to_elem(c) for c in msg]
     digits_Fp = matrix(Fₚ, reshape(digits, K_rows, cld( length(msg), K_rows ) ))
@@ -46,11 +49,14 @@ function decript(msg::String)::String
     return String(map(elem_to_char, v))
 end
 
+
 function main()
-    msg = "GABI OLI EU TE AMO!!"
+    msg = "The bird of Hermes is my name, eating my wings to make me tame"
+
     c_msg = encript(msg)
-    println(c_msg)
-    println(decript(c_msg))
+    println("Mensagem criptografada: $(c_msg)")
+    print("Mensagem decriptografada: $(decript(c_msg))")
 end
+
 
 main()
