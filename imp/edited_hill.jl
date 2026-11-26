@@ -1,5 +1,4 @@
 include(joinpath(@__DIR__, "basic_hill.jl"))
-using Random
 
 function read_data()
     open("imp/dados.txt", "r") do io
@@ -31,7 +30,6 @@ function newer(Q, P, Q⁻¹, P⁻¹, Fₚ)
     nova_seed = rand(UInt64)
     Random.seed!(nova_seed)
 
-    # 1:(ALPHABET_SIZE - 1) evita zeros em Fₚ para que L seja sempre invertível
     diag_vals = Fₚ.(rand(1:(ALPHABET_SIZE - 1), k))
     inv_diag_vals = inv.(diag_vals)
 
@@ -64,7 +62,7 @@ end
 
 function receive_message(enc::String)::String
     n = ncols(P)
-    m = nrows(Q) # Cada bloco claro de tamanho n gera um bloco cifrado de tamanho m
+    m = nrows(Q)
     enc_chunk_size = (n - 1) * m
     @assert enc_chunk_size > 0 "Q e P devem ter dimensões compatíveis."
 

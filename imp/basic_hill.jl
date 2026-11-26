@@ -1,7 +1,8 @@
 using AbstractAlgebra
 using DelimitedFiles
+using Random
 
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ,01?!."
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ,01?.\n"
 const ALPHABET_SIZE = length(ALPHABET)
 
 const Fₚ = GF(ALPHABET_SIZE)
@@ -21,11 +22,12 @@ end
 
 function encript(msg::String, K)::String
     K_cols = ncols(K)
+    rng = RandomDevice()
 
     digits = [char_to_elem(c) for c in msg]
-    wid = cld( length(msg), K_cols )
+    wid = cld(length(msg), K_cols)
     for _ in (length(digits) + 1):(K_cols * wid)
-        push!(digits, Fₚ(rand(0:(ALPHABET_SIZE-1))))
+        push!(digits, Fₚ(rand(rng, 0:(ALPHABET_SIZE-1))))
     end
     digits_Fp = matrix(Fₚ, reshape(digits, K_cols, wid))
     M = K * digits_Fp
