@@ -1,31 +1,16 @@
-\section{Introdução}
+\section{A cifra de Hill}
 
-Proposta por Lester S. Hill em 1929, a cifra de Hill representa um marco na história da criptografia por ser um dos primeiros sistemas práticos baseados em álgebra linear e aritmética modular. Diferente das cifras clássicas de substituição monoalfabética (como a cifra de César), que substituem cada letra isoladamente e preservam a distribuição de frequência individual dos caracteres, a cifra de Hill é uma \emph{cifra poligráfica}: ela opera simultaneamente sobre blocos de $n$ símbolos.
+Proposta por Lester S. Hill em 1929, a cifra representa um marco na história da criptografia por ser um dos primeiros sistemas práticos baseados em álgebra linear e aritmética modular. 
+Diferente das cifras clássicas de substituição monoalfabética (????), que substituem cada letra isoladamente e preservam a distribuição de frequência individual dos caracteres, a cifra de Hill opera sobre blocos de caracteres.
 
-A importância desse método reside em três aspectos principais:
-\begin{itemize}
-    \item \textbf{Difusão linear:} cada caractere cifrado depende de uma combinação linear de todos os $n$ caracteres do bloco original, mascarando as frequências individuais de letras do idioma.
-    \item \textbf{Escalabilidade do bloco:} ao contrário de cifras anteriores restritas a pares de letras (como a cifra de Playfair), o tamanho do bloco $n$ pode ser escolhido arbitrariamente, aumentando o espaço de chaves e dificultando ataques estatísticos diretos.
-    \item \textbf{Fundamentação algébrica:} introduziu o uso de matrizes invertíveis sobre anéis finitos $\mathbb{Z}_m$ como mecanismo sistemático de cifragem e decifragem.
-\end{itemize}
+Esse método teve sua importância, pois foi um dos primeiros a esconder a frequência individual de cada letra na frase. Além disso, foi o primeiro método de criptografia que utilizou álgebra abstrata \cite{John-History}. Além disso, apesar de não ser usada na criptografia moderna, suas ideias foram utilizadas por outros métodos, como ...\#\#\#???
 
-\section{Funcionamento}
+\subsection{Funcionamento}
 
-A cifra de Hill é uma cifra simétrica, ou seja, remetente e destinatário compartilham previamente a mesma chave secreta. De maneira intuitiva, o processo consiste em converter as letras da mensagem em números, agrupá-las em vetores de tamanho $n$ e embaralhar cada vetor por meio de uma multiplicação matricial módulo $m$. Para desfazer o embaralhamento e recuperar a mensagem original, o receptor multiplica os blocos cifrados pela matriz inversa módulo $m$.
+Na cifra de Hill o remetente e o destinatário compartilham previamente uma matriz $K$ que será a chave. O processo consiste em converter as letras da mensagem em números, agrupá-las em vetores de tamanho $n$ e embaralhar cada vetor por meio de uma multiplicação matricial módulo $m$. Para desfazer o embaralhamento e recuperar a mensagem original, o receptor multiplica os blocos cifrados pela matriz inversa módulo $m$.
 
-Formalmente, considere um alfabeto $A$ de tamanho $m$, uma bijeção $f : A \to \mathbb{Z}_m$ que associa cada símbolo a um resíduo módulo $m$, e uma transformação linear invertível $K : \mathbb{Z}_m^n \to \mathbb{Z}_m^n$, representada por uma matriz $K \in \mathbb{M}^{n \times n}(\mathbb{Z}_m)$. Para que $K$ admita inversa em $\mathbb{Z}_m$, é condição necessária e suficiente que seu determinante seja coprimo com $m$, isto é, $\operatorname{mdc}(\det(K), m) = 1$.
+Formalmente, considere um alfabeto $A$ de tamanho $m$, uma bijeção $f : A \to \mathbb{Z}_m$, e uma transformação linear invertível $k : \mathbb{Z}_m^n \to \mathbb{Z}_m^n$, representada pela matriz chave $K \in \mathbb{M}^{n \times n}(\mathbb{Z}_m)$.
 
-Para criptografar uma mensagem $M \in A^{n'}$, segue-se três etapas:
-\begin{enumerate}
-    \item \textbf{Preenchimento e agrupamento:} caso o comprimento $n'$ não seja múltiplo de $n$, completa-se $M$ com caracteres de preenchimento até atingir comprimento $n \cdot \lceil \frac{n'}{n} \rceil$, organizando os símbolos em colunas de uma matriz $M' \in \mathbb{M}^{n \times \lceil \frac{n'}{n} \rceil}(A)$.
-    \item \textbf{Conversão numérica e cifragem:} aplica-se $f$ elemento a elemento em $M'$ para obter a matriz numérica $P = f.(M') \in \mathbb{M}^{n \times \lceil \frac{n'}{n} \rceil}(\mathbb{Z}_m)$ e multiplica-se à esquerda pela matriz chave, obtendo $C_{\text{num}} = K \circ f.(M') \pmod{m}$.
-    \item \textbf{Retorno ao alfabeto:} mapeia-se o resultado de volta para o alfabeto $A$, gerando o texto cifrado $C = f^{-1}. \circ K \circ f.(M')$.
-\end{enumerate}
+Para criptografar uma mensagem $M \in A^{n'}$, primeiro se organiza $M$ em uma matriz $M' \in \mathbb M^{n \times \hat n}(\mathbb Z _p)$, aumentando o tamanho de $M$ para $n\cdot \hat n$ se necessário ($\hat n$ é o menor natural tal que $n\hat n \ge n'$). Então se aplica f a cada componente de $M'$. o passo que realmente criptografa a mensagem é aplicar a transformação $k$ a mensagem, obtendo $k ( f. M' ) \in \mathbb{M}^{n\times \hat n}(\mathbb{Z}_p)$. Por fim, ainda que opcional, pode-se retornar ao alfabeto original aplicando a inversa de $f$ a cada componente. 
 
-Para descriptografar a mensagem, o receptor realiza o caminho inverso utilizando a matriz inversa $K^{-1} \bmod m$:
-\[
-M' = f^{-1}. \circ K^{-1} \circ f.(C).
-\]
-
-% TODO: Inserir exemplo de cifragem e decifragem aqui.
-\paragraph{Exemplo} \textit{[Espaço reservado para exemplo de cifragem e decifragem.]}
+Assim a mensagem enviada é $C = f^{-1} .\ (\ k\ (\ f.\ M'\ )\ )$. Para descriptografar a mensagem, o receptor realiza o caminho inverso, ou seja, $M' = f^{-1}.\ (\ k^{-1}\ (\ f.\ C\ )\ )$

@@ -26,6 +26,3 @@ Apesar de ocultar frequências de letras isoladas, a cifra de Hill é inteiramen
         \item \emph{Como é feito:} observe que cada linha $w = (w_1, \dots, w_n) \in \mathbb{Z}_m^n$ de $K^{-1}$ atua de forma independente sobre as colunas $c^{(j)}$ da matriz cifrada $f.(C)$, produzindo a sequência de símbolos $u_j = w \cdot c^{(j)} \bmod m$ correspondente a uma única posição fixa dentro de cada bloco do texto claro. Como letras de um idioma natural não ocorrem com probabilidade uniforme, o atacante testa cada vetor não nulo $w \in \mathbb{Z}_m^n \setminus \{0\}$, calcula a sequência $(u_j)$ ao longo de todo o texto cifrado e mede o quanto sua distribuição empírica se aproxima das frequências esperadas do idioma (por exemplo, utilizando o teste qui-quadrado $\chi^2$ ou o Índice de Coincidência). Os $n$ vetores $w$ com melhor aderência estatística fornecem as linhas candidatas de $K^{-1}$; por fim, ajusta-se a permutação (e eventuais fatores escalares) entre essas linhas avaliando a verossimilhança de bigramas ou trigramas consecutivos no texto decifrado.
     \end{itemize}
 \end{enumerate}
-
-% TODO: Inserir exemplo de ataque aqui.
-\paragraph{Exemplo} \textit{[Espaço reservado para exemplo de ataque à cifra de Hill.]}
