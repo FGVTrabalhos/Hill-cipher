@@ -2,10 +2,13 @@ using AbstractAlgebra
 using DelimitedFiles
 using Random
 
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ,01?.\n"
+
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ,01?.'!\n"
 const ALPHABET_SIZE = length(ALPHABET)
 
+
 const Fₚ = GF(ALPHABET_SIZE)
+
 
 function char_to_elem(c::Char)
     idx = findfirst(==(c), ALPHABET)
@@ -44,5 +47,3 @@ function decript(msg::String, K⁻¹)::String
     v = [M[i, j] for j in 1:ncols(M) for i in 1:nrows(M)]
     return String(map(elem_to_char, v))
 end
-
-

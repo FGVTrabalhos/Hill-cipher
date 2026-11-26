@@ -1,44 +1,47 @@
 include(joinpath(@__DIR__, "basic_hill.jl"))
 
+
 function read_data()
     open("imp/dados.txt", "r") do io
         num = parse(Int, strip(readline(io)))
         blocos = split(strip(read(io, String)), r"\r?\n\r?\n")
     
-        M1 = matrix(Fₚ,readdlm(IOBuffer(blocos[1]), Int))
-        M2 = matrix(Fₚ,readdlm(IOBuffer(blocos[2]), Int))
+        M1 = matrix(Fₚ, readdlm(IOBuffer(blocos[1]), Int))
+        M2 = matrix(Fₚ, readdlm(IOBuffer(blocos[2]), Int))
         return num, M1, M2
     end
 end
+
 
 const s, Q, P = read_data()
 ok, Q⁻¹_T = can_solve_with_solution(transpose(Q), identity_matrix(Fₚ, ncols(Q)); side = :right)
 @assert ok "A matriz Q não possui inversa à esquerda em Fₚ."
 const Q⁻¹ = transpose(Q⁻¹_T)
 
+
 ok, P⁻¹_T = can_solve_with_solution(transpose(P), identity_matrix(Fₚ, ncols(P)); side = :right)
 @assert ok "A matriz P não possui inversa à esquerda em Fₚ."
 const P⁻¹ = transpose(P⁻¹_T)
 
-Random.seed!(s)
+
+const RNG_GLOBAL = Random.Xoshiro(s)
+
 
 function newer(Q, P, Q⁻¹, P⁻¹, Fₚ)
     ALPHABET_SIZE = Int(order(Fₚ))
     k = ncols(Q)
     @assert k == nrows(P) "As dimensões internas de Q e P são incompatíveis."
 
-    nova_seed = rand(UInt64)
-    Random.seed!(nova_seed)
+    nova_seed = rand(RNG_GLOBAL, UInt64)
+    Random.seed!(RNG_GLOBAL, nova_seed)
 
-    diag_vals = Fₚ.(rand(1:(ALPHABET_SIZE - 1), k))
+    diag_vals = Fₚ.(rand(RNG_GLOBAL, 1:(ALPHABET_SIZE - 1), k))
     inv_diag_vals = inv.(diag_vals)
 
     L = diagonal_matrix(diag_vals)
     L⁻¹ = diagonal_matrix(inv_diag_vals)
 
-    K = Q * L * P
-    K⁻¹ = P⁻¹ * L⁻¹ * Q⁻¹
-    return K, K⁻¹
+    return (Q * L * P), (P⁻¹ * L⁻¹ * Q⁻¹)
 end
 
 
