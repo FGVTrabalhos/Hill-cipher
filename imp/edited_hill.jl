@@ -80,3 +80,5 @@ function receive_message(enc::String)::String
 
     return String(take!(out))
 end
+
+nothing
