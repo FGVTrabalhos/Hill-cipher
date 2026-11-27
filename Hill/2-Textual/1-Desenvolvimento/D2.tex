@@ -1,6 +1,11 @@
 \section{Ataques}
 
-Apesar de ocultar frequências de letras isoladas, a cifra de Hill é inteiramente linear sobre $\mathbb{Z}_m$, o que a torna vulnerável a diferentes estratégias de criptoanálise:
+Apesar de ocultar frequências de letras isoladas, a cifra de Hill ainda pode manter a estatística de duplas ou triplas de caracteres. Assim, a depender do tamanho dos blocos, a cifra é suscetível a analise estatística em relação a frequência dos blocos. 
+
+Como a cifra é inteiramente linear, ela fica vulnerável a ataques de texto claro conhecido. Esse ataque é feito quando se consegue criptografar uma mensagem e envia-la. Assim, enviando $n^2$ caracteres na mensagem $C$, se consegue montar o sistema $f^{-1} .\ (\ k\ (\ f.\ M'\ )\ ) = C$.
+Como $f$ é definida a partir do tamanho do alfabeto (a menos de permutação), então é possível se descobrir a chave secreta simplesmente resolvendo $K = \hat f.\ M' / \hat f.\ C$. Com isso, todas as mensagens enviadas ficam descobertas
+
+Além dessas, também é possivel fazer ataques de força bruta.
 
 \begin{enumerate}
     \item \textbf{Ataque de força bruta:} consiste em testar exaustivamente todas as matrizes chave válidas até encontrar aquela que decifra a mensagem em um texto inteligível.
