@@ -21,9 +21,9 @@ function main()
         #"There's something in the air\nBurning ions in the oxygen are all aglow\nA feeling everywhere\nPremonitions of the storm that comes\nBut I won't go",
         #"Before the story begins, is it such a sin\nFor me to take what's mine, until the end of time?\nWe were more than friends, before the story ends\nAnd I will take what's mine, create what God would never design\nOur love had been so strong for far too long",
         #"We've seen the best and we've seen the worst\nYeah, we been blessed and we've been cursed\nYour mommas know that I love you\nBoth, but they won't tell you that I tried\nI try every day of my life\nIt's been a test to make it here, my hope has faded through the years\nI've been holding on to prayer and I hope that someday soon\nGod sees my efforts and my pain\nShows me my efforts aren't in vain",
-        "The bird of Hermes is my name, eating my wings to make me tame",
-        "This is a test, anything could happen",
-        "Cause you are the teacher\nShine like a sapphire to guide us\nWisdom is just in your nature\nFighting for justice\nYou take us higher"
+        "The bird of Hermes is my name, eating my wings to make me tame.",
+        "This is a test, anything could happen.",
+        "Cause you are the teacher\nShine like a sapphire to guide us\nWisdom is just in your nature\nFighting for justice\nYou take us higher."
     ]
     s, Q, P = read_data(alphabet)
     encrypt, _ = create_edited_encrypt(alphabet, s, Q, P)

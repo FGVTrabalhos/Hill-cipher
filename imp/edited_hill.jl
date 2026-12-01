@@ -18,9 +18,6 @@ function create_edited_encrypt(alphabet::String, s, Q, P)
         k = ncols(Q)
         @assert k == nrows(P) "As dimensões internas de Q e P são incompatíveis."
 
-        nova_seed = rand(rng_fn, UInt64)
-        Random.seed!(rng_fn, nova_seed)
-
         diag_vals = Fₚ.(rand(rng_fn, 1:(ALPHABET_SIZE - 1), k))
         inv_diag_vals = inv.(diag_vals)
 
