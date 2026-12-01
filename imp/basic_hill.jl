@@ -1,49 +1,51 @@
 using AbstractAlgebra
-using DelimitedFiles
 using Random
 
+function create_encript(alphabet::String)
+    chars = collect(alphabet)
+    alphabet_size = length(chars)
+    @assert allunique(chars) "O alfabeto não pode conter caracteres repetidos."
+    Fₚ = GF(alphabet_size)
 
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ,01?.'!\n"
-const ALPHABET_SIZE = length(ALPHABET)
-
-
-const Fₚ = GF(ALPHABET_SIZE)
-
-
-function char_to_elem(c::Char)
-    idx = findfirst(==(c), ALPHABET)
-    isnothing(idx) && throw(ArgumentError("Caractere '$c' fora do alfabeto."))
-    return Fₚ(idx - 1)
-end
-
-
-function elem_to_char(x)::Char
-    idx = Int(lift(x)) + 1
-    return ALPHABET[idx]
-end
-
-
-function encript(msg::String, K)::String
-    K_cols = ncols(K)
+    char_to_idx = Dict(c => i - 1 for (i, c) in enumerate(chars))
     rng = RandomDevice()
 
-    digits = [char_to_elem(c) for c in msg]
-    wid = cld(length(msg), K_cols)
-    for _ in (length(digits) + 1):(K_cols * wid)
-        push!(digits, Fₚ(rand(rng, 0:(ALPHABET_SIZE-1))))
+    function char_to_elem(c::Char)
+        idx = get(char_to_idx, c, nothing)
+        isnothing(idx) && throw(ArgumentError("Caractere '$c' fora do alfabeto."))
+        return Fₚ(idx)
     end
-    digits_Fp = matrix(Fₚ, reshape(digits, K_cols, wid))
-    M = K * digits_Fp
-    v = [M[i, j] for j in 1:ncols(M) for i in 1:nrows(M)]
-    return String(map(elem_to_char, v))
-end
 
+    function elem_to_char(x)::Char
+        idx = Int(lift(x)) + 1
+        return chars[idx]
+    end
 
-function decript(msg::String, K⁻¹)::String
-    K_cols = ncols(K⁻¹)
-    digits = [char_to_elem(c) for c in msg]
-    digits_Fp = matrix(Fₚ, reshape(digits, K_cols, cld( length(msg), K_cols ) ))
-    M = K⁻¹ * digits_Fp
-    v = [M[i, j] for j in 1:ncols(M) for i in 1:nrows(M)]
-    return String(map(elem_to_char, v))
+    function matrix_to_str(M)
+        v = [M[i, j] for j in 1:ncols(M) for i in 1:nrows(M)]
+        return String(map(elem_to_char, v))
+    end
+
+    function encrypt(msg::String, K)::String
+        K_cols = ncols(K)
+
+        digits = [char_to_elem(c) for c in msg]
+        wid = cld(length(digits), K_cols)
+        for _ in (length(digits) + 1):(K_cols * wid)
+            push!(digits, Fₚ(rand(rng, 0:(alphabet_size - 1))))
+        end
+        digits_Fp = matrix(Fₚ, reshape(digits, K_cols, wid))
+        M = K * digits_Fp
+        return matrix_to_str(M)
+    end
+
+    function decrypt(msg::String, K⁻¹)::String
+        K_cols = ncols(K⁻¹)
+        digits = [char_to_elem(c) for c in msg]
+        digits_Fp = matrix(Fₚ, reshape(digits, K_cols, cld(length(digits), K_cols)))
+        M = K⁻¹ * digits_Fp
+        return matrix_to_str(M)
+    end
+
+    return encrypt, decrypt, Fₚ
 end
