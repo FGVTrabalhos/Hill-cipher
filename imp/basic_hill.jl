@@ -1,7 +1,7 @@
 using AbstractAlgebra
 using Random
 
-function create_encript(alphabet::String)
+function create_hill(alphabet::String)
     chars = collect(alphabet)
     alphabet_size = length(chars)
     @assert allunique(chars) "O alfabeto não pode conter caracteres repetidos."
@@ -49,3 +49,5 @@ function create_encript(alphabet::String)
 
     return encrypt, decrypt, Fₚ
 end
+
+nothing

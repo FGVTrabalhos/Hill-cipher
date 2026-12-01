@@ -26,7 +26,7 @@ function main()
         "Cause you are the teacher\nShine like a sapphire to guide us\nWisdom is just in your nature\nFighting for justice\nYou take us higher."
     ]
     s, Q, P = read_data(alphabet)
-    encrypt, _ = create_edited_encrypt(alphabet, s, Q, P)
+    encrypt, _, _ = create_edited_hill(alphabet, s, Q, P)
 
     enc = encrypt.(msg)
     for i in enc
@@ -34,7 +34,7 @@ function main()
     end
 
 
-    _, decrypt = create_edited_encrypt(alphabet, s, Q, P)
+    _, decrypt, _ = create_edited_hill(alphabet, s, Q, P)
     dec = decrypt.(enc)
     for i in dec
         println("decriptografada: $(i)")

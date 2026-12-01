@@ -1,7 +1,7 @@
 include(joinpath(@__DIR__, "basic_hill.jl"))
 
-function create_edited_encrypt(alphabet::String, s, Q, P)
-    encrypt, decrypt, Fₚ = create_encript(alphabet)
+function create_edited_hill(alphabet::String, s, Q, P)
+    encrypt, decrypt, Fₚ = create_hill(alphabet)
 
     ok, Q⁻¹_T = can_solve_with_solution(transpose(Q), identity_matrix(Fₚ, ncols(Q)); side = :right)
     @assert ok "A matriz Q não possui inversa à esquerda em Fₚ."
@@ -27,7 +27,7 @@ function create_edited_encrypt(alphabet::String, s, Q, P)
         return (Q * L * P), (P⁻¹ * L⁻¹ * Q⁻¹)
     end
 
-    function sent_message(msg::String)::String
+    function edited_encrypt(msg::String)::String
         n = ncols(P)
         chunk_size = (n - 1) * n
         @assert chunk_size > 0 "P precisa ter pelo menos 2 colunas."
@@ -45,7 +45,7 @@ function create_edited_encrypt(alphabet::String, s, Q, P)
     end
 
 
-    function receive_message(enc::String)::String
+    function edited_decrypt(enc::String)::String
         n = ncols(P)
         m = nrows(Q)
         enc_chunk_size = (n - 1) * m
@@ -63,8 +63,7 @@ function create_edited_encrypt(alphabet::String, s, Q, P)
         return String(take!(out))
     end
 
-    return sent_message, receive_message, Fₚ
+    return edited_encrypt, edited_decrypt, Fₚ
 end
-
 
 nothing
