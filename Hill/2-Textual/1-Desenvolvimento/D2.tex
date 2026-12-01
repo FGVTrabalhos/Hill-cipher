@@ -1,33 +1,18 @@
 \section{Ataques}
 
-Apesar de ocultar frequências de letras isoladas, a cifra de Hill ainda pode manter a estatística de duplas ou triplas de caracteres. Assim, a depender do tamanho dos blocos, a cifra é suscetível a analise estatística em relação a frequência dos blocos. 
+A depender da dimensão do bloco $n$ e do módulo $m$, a cifra de Hill torna-se vulnerável a ataques de força bruta. Pelo Teorema Chinês dos Restos, dado $\displaystyle m = \prod_{i=1}^k p_i^{a_i}$ com $a_i \in \mathbb{N}^*$, temos o isomorfismo
+\[
+GL_n(\mathbb{Z}_m) \cong \prod_{i=1}^k GL_n(\mathbb{Z}_{p_i^{a_i}}).
+\]
+Além disso, a cardinalidade de cada fator $GL_n(\mathbb{Z}_{p_i^{a_i}})$ é dada por $\displaystyle p_i^{n^2(a_i - 1)} \prod_{j=0}^{n-1} (p_i^n - p_i^j)$. Logo, o tamanho total do espaço de chaves é
+\[
+|GL_n(\mathbb{Z}_m)| = \prod_{i=1}^k p_i^{n^2(a_i - 1)} \prod_{j=0}^{n-1} (p_i^n - p_i^j).
+\]
+Quando $n$ e $p_i^{a_i}$ são pequenos o espaço de busca torna-se reduzido o suficiente para viabilizar a busca exaustiva.
 
-Como a cifra é inteiramente linear, ela fica vulnerável a ataques de texto claro conhecido. Esse ataque é feito quando se consegue criptografar uma mensagem e envia-la. Assim, enviando $n^2$ caracteres na mensagem $C$, se consegue montar o sistema $f^{-1} .\ (\ k\ (\ f.\ M'\ )\ ) = C$.
-Como $f$ é definida a partir do tamanho do alfabeto (a menos de permutação), então é possível se descobrir a chave secreta simplesmente resolvendo $K = \hat f.\ M' / \hat f.\ C$. Com isso, todas as mensagens enviadas ficam descobertas
+Embora oculte a frequência de caracteres isolados, a cifra de Hill preserva a distribuição estatística de blocos de tamanho $n$ ($n$-gramas). Portanto, para valores pequenos de $n$ e textos suficientemente longos, a cifra permanece suscetível à análise de frequência aplicada diretamente aos blocos cifrados. Para blocos maiores, ainda é possível realizar um ataque estatístico linha a linha (dividir para conquistar), testando possíveis linhas de $K^{-1}$ e medindo o índice de coincidência dos caracteres resultantes até reconstruir a chave sem depender da frequência conjunta do bloco inteiro.
 
-Além dessas, também é possivel fazer ataques de força bruta.
+Por ser puramente linear, a principal fragilidade da cifra de Hill são os ataques de texto claro conhecido. Se o atacante interceptar $n$ blocos de texto claro e seus respectivos blocos cifrados ($n^2$ caracteres), ele pode recuperar a chave resolvendo um sistema linear simples. Organizando os caracteres nas matrizes quadradas $P, C \in M_n(A)$. Caso a matriz $g.\ P \in M_n(\mathbb{Z}_m)$ seja inversível para uma bijeção conhecida $g : A \to \mathbb{Z}_m$, recupera-se a matriz chave por $K = (\ g.\ C\ )\ /\ (\ g.\ P\ )$.
+Caso $g.P$ não seja inversível em $\mathbb{Z}_m$, basta capturar blocos adicionais de modo que $P', C' \in M_{n \times r}(A)$ com $r > n$, sejam tais que $g.P'$ uma inversa à direita.
 
-\begin{enumerate}
-    \item \textbf{Ataque de força bruta:} consiste em testar exaustivamente todas as matrizes chave válidas até encontrar aquela que decifra a mensagem em um texto inteligível.
-    \begin{itemize}
-        \item \emph{Como é feito:} o atacante enumera as matrizes $K \in \mathbb{M}^{n \times n}(\mathbb{Z}_m)$ que satisfazem $\operatorname{mdc}(\det(K), m) = 1$. Para cada candidata, calcula-se $K^{-1} \bmod m$, aplica-se $f^{-1}. \circ K^{-1} \circ f.(C)$ a um trecho inicial do texto cifrado e verifica-se se o resultado apresenta palavras válidas ou perfil estatístico compatível com o idioma. Quando $m = p$ é primo, o total de chaves possíveis é $|\mathrm{GL}_n(\mathbb{Z}_p)| = \prod_{i=0}^{n-1}(p^n - p^i) \approx p^{n^2}$, tornando esse ataque praticável apenas para valores muito pequenos de $n$ e $m$.
-    \end{itemize}
-
-    \item \textbf{Ataque de texto claro conhecido:} explora diretamente a linearidade da cifra quando o atacante dispõe de pares correspondentes de texto claro e texto cifrado (por exemplo, cabeçalhos padrão ou trechos conhecidos da mensagem).
-    \begin{itemize}
-        \item \emph{Como é feito:} suponha que o atacante conheça $n$ blocos de texto claro $p_1, \dots, p_n \in \mathbb{Z}_m^n$ e seus respectivos blocos cifrados $c_1, \dots, c_n \in \mathbb{Z}_m^n$. Dispondo esses vetores como colunas das matrizes $P, C \in \mathbb{M}^{n \times n}(\mathbb{Z}_m)$, a cifragem satisfaz a equação matricial:
-        \[
-        C \equiv K P \pmod{m}.
-        \]
-        Se $\operatorname{mdc}(\det(P), m) = 1$, a matriz $P$ é invertível em $\mathbb{Z}_m$ e o atacante recupera exatamente a matriz chave por meio de:
-        \[
-        K \equiv C P^{-1} \pmod{m}.
-        \]
-        Caso as primeiras $n$ colunas conhecidas não formem uma matriz invertível módulo $m$, basta substituir colunas por outros blocos conhecidos até obter uma matriz $P$ não singular em $\mathbb{Z}_m$ (ou resolver o sistema linear modular por eliminação gaussiana).
-    \end{itemize}
-
-    \item \textbf{Dividir e conquistar:} é um ataque apenas com texto cifrado (\emph{ciphertext-only}) que reduz drasticamente o custo da busca exaustiva ao recuperar a matriz de decifragem $K^{-1}$ uma linha por vez, reduzindo a complexidade de $\mathcal{O}(m^{n^2})$ para $\mathcal{O}(n \cdot m^n)$.
-    \begin{itemize}
-        \item \emph{Como é feito:} observe que cada linha $w = (w_1, \dots, w_n) \in \mathbb{Z}_m^n$ de $K^{-1}$ atua de forma independente sobre as colunas $c^{(j)}$ da matriz cifrada $f.(C)$, produzindo a sequência de símbolos $u_j = w \cdot c^{(j)} \bmod m$ correspondente a uma única posição fixa dentro de cada bloco do texto claro. Como letras de um idioma natural não ocorrem com probabilidade uniforme, o atacante testa cada vetor não nulo $w \in \mathbb{Z}_m^n \setminus \{0\}$, calcula a sequência $(u_j)$ ao longo de todo o texto cifrado e mede o quanto sua distribuição empírica se aproxima das frequências esperadas do idioma (por exemplo, utilizando o teste qui-quadrado $\chi^2$ ou o Índice de Coincidência). Os $n$ vetores $w$ com melhor aderência estatística fornecem as linhas candidatas de $K^{-1}$; por fim, ajusta-se a permutação (e eventuais fatores escalares) entre essas linhas avaliando a verossimilhança de bigramas ou trigramas consecutivos no texto decifrado.
-    \end{itemize}
-\end{enumerate}
+Na prática, essas técnicas costumam ser combinadas. A análise de frequência de blocos permite inferir trechos prováveis do texto claro, reduzindo o espaço de busca das entradas da matriz $K$ e viabilizando uma força bruta direcionada para os parâmetros restantes. Além disso, vale destacar que, uma vez encontrada a chave secreta $K$, toda a comunicação passada e futura cifrada com aquela mesma chave fica integralmente comprometida.

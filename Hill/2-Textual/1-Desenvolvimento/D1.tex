@@ -1,5 +1,30 @@
 \section{A cifra de Hill}
 
+Proposta por Lester S. Hill em 1929, a cifra representa um marco na história da criptografia por ser um dos primeiros sistemas práticos baseados em álgebra linear e aritmética modular. Diferente das cifras clássicas de substituição monoalfabética — como as cifras de César, afim ou de substituição simples —, que substituem cada letra isoladamente e preservam a distribuição de frequência individual dos caracteres, a cifra de Hill opera sobre blocos de caracteres.
+
+Esse método teve grande importância histórica por ser um dos primeiros sistemas poligráficos práticos a ocultar a frequência individual de cada letra na mensagem, além de inaugurar o uso sistemático de álgebra abstrata na criptografia \cite{John-History}. Embora não seja empregada isoladamente na criptografia moderna devido à sua linearidade, suas ideias fundamentam conceitos essenciais atuais, como a propriedade de **difusão** formulada por Claude Shannon e as camadas lineares de mistura (a exemplo da operação *MixColumns* no AES).
+
+\subsection{Funcionamento}
+
+Na cifra de Hill, o remetente e o destinatário compartilham previamente uma matriz chave $K$. O processo consiste em converter os símbolos da mensagem em elementos de $\mathbb{Z}_m$, agrupá-los em vetores coluna de dimensão $n$ e embaralhar cada vetor por meio de uma multiplicação matricial módulo $m$. Para desfazer o embaralhamento e recuperar a mensagem original, o receptor multiplica os blocos cifrados pela matriz inversa $K^{-1}$ módulo $m$. Note que o tamanho do alfabeto $m$ não precisa ser primo, embora escolher $m$ primo maximize a quantidade de matrizes invertíveis em $GL_n(\mathbb{Z}_m)$.
+
+Formalmente, considere um alfabeto $A$ de cardinalidade $m$, uma bijeção $f : A \to \mathbb{Z}_m$ e uma transformação linear invertível $k : \mathbb{Z}_m^n \to \mathbb{Z}_m^n$, representada pela matriz chave $K \in GL_n(\mathbb{Z}_m) \subset \mathbb{M}^{n \times n}(\mathbb{Z}_m)$.
+
+Para criptografar uma mensagem $M \in A^{n'}$, primeiro organiza-se $M$ em uma matriz $M' \in \mathbb{M}^{n \times \hat{n}}(A)$, preenchendo o final da mensagem (*padding*) até atingir comprimento $n \cdot \hat{n}$, se necessário, em que $\hat{n} = \lceil n'/n \rceil$ é o menor natural tal que $n\hat{n} \ge n'$. Em seguida, aplica-se $f$ componente a componente sobre $M'$, obtendo $f.\ M' \in \mathbb{M}^{n \times \hat{n}}(\mathbb{Z}_m)$. O passo que efetivamente cifra a mensagem consiste em aplicar a transformação linear $k$ a cada coluna (isto é, multiplicar à esquerda por $K$), resultando em $k(\ f.\ M'\ ) = K(\ f.\ M'\ ) \in \mathbb{M}^{n \times \hat{n}}(\mathbb{Z}_m)$. Por fim, retorna-se ao alfabeto original aplicando $f^{-1}$ a cada entrada.
+
+Assim, a matriz cifrada enviada é dada por
+\[
+C = f^{-1} .\ (\ k\ (\ f.\ M'\ )\ ) \in \mathbb{M}^{n \times \hat{n}}(A).
+\]
+Para descriptografar a mensagem, o receptor realiza o caminho inverso aplicando $k^{-1}$ (multiplicação à esquerda por $K^{-1}$ módulo $m$), recuperando
+\[
+M' = f^{-1}.\ (\ k^{-1}\ (\ f.\ C\ )\ ).
+\]
+
+%==================================================================================================================================
+
+\section{A cifra de Hill}
+
 Proposta por Lester S. Hill em 1929, a cifra representa um marco na história da criptografia por ser um dos primeiros sistemas práticos baseados em álgebra linear e aritmética modular. 
 Diferente das cifras clássicas de substituição monoalfabética (????), que substituem cada letra isoladamente e preservam a distribuição de frequência individual dos caracteres, a cifra de Hill opera sobre blocos de caracteres.
 
@@ -14,3 +39,6 @@ Formalmente, considere um alfabeto $A$ de tamanho $m$, uma bijeção $f : A \to 
 Para criptografar uma mensagem $M \in A^{n'}$, primeiro se organiza $M$ em uma matriz $M' \in \mathbb M^{n \times \hat n}(\mathbb Z _p)$, aumentando o tamanho de $M$ para $n\cdot \hat n$ se necessário ($\hat n$ é o menor natural tal que $n\hat n \ge n'$). Então se aplica f a cada componente de $M'$. o passo que realmente criptografa a mensagem é aplicar a transformação $k$ a mensagem, obtendo $k ( f. M' ) \in \mathbb{M}^{n\times \hat n}(\mathbb{Z}_p)$. Por fim, ainda que opcional, pode-se retornar ao alfabeto original aplicando a inversa de $f$ a cada componente. 
 
 Assim a mensagem enviada é $C = f^{-1} .\ (\ k\ (\ f.\ M'\ )\ )$. Para descriptografar a mensagem, o receptor realiza o caminho inverso, ou seja, $M' = f^{-1}.\ (\ k^{-1}\ (\ f.\ C\ )\ )$.
+
+\subsection{Implementação}
+
