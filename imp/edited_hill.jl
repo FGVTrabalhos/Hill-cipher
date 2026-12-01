@@ -11,13 +11,14 @@ function create_edited_hill(alphabet::String, s, Q, P)
     @assert ok "A matriz P não possui inversa à esquerda em Fₚ."
     P⁻¹ = transpose(P⁻¹_T)
 
+    k = ncols(Q)
+    @assert k == nrows(P) "As dimensões internas de Q e P são incompatíveis."
+
     rng_fn = Random.Xoshiro(s)
 
     function newer(Q, P, Q⁻¹, P⁻¹, Fₚ)
         ALPHABET_SIZE = Int(order(Fₚ))
-        k = ncols(Q)
-        @assert k == nrows(P) "As dimensões internas de Q e P são incompatíveis."
-
+        
         diag_vals = Fₚ.(rand(rng_fn, 1:(ALPHABET_SIZE - 1), k))
         inv_diag_vals = inv.(diag_vals)
 
