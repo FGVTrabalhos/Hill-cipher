@@ -1,61 +1,36 @@
-% \section{A cifra de Hill}
-
-% Proposta por Lester S. Hill em 1929, a cifra representa um marco na história da criptografia por ser um dos primeiros sistemas práticos baseados em álgebra linear e aritmética modular. Diferente das cifras clássicas de substituição monoalfabética — como as cifras de César, afim ou de substituição simples —, que substituem cada letra isoladamente e preservam a distribuição de frequência individual dos caracteres, a cifra de Hill opera sobre blocos de caracteres.
-
-% Esse método teve grande importância histórica por ser um dos primeiros sistemas poligráficos práticos a ocultar a frequência individual de cada letra na mensagem, além de inaugurar o uso sistemático de álgebra abstrata na criptografia \cite{John-History}. Embora não seja empregada isoladamente na criptografia moderna devido à sua linearidade, suas ideias fundamentam conceitos essenciais atuais, como a propriedade de **difusão** formulada por Claude Shannon e as camadas lineares de mistura (a exemplo da operação *MixColumns* no AES).
-
-% \subsection{Funcionamento}
-
-% Na cifra de Hill, o remetente e o destinatário compartilham previamente uma matriz chave $K$. O processo consiste em converter os símbolos da mensagem em elementos de $\mathbb{Z}_m$, agrupá-los em vetores coluna de dimensão $n$ e embaralhar cada vetor por meio de uma multiplicação matricial módulo $m$. Para desfazer o embaralhamento e recuperar a mensagem original, o receptor multiplica os blocos cifrados pela matriz inversa $K^{-1}$ módulo $m$. Note que o tamanho do alfabeto $m$ não precisa ser primo, embora escolher $m$ primo maximize a quantidade de matrizes invertíveis em $GL_n(\mathbb{Z}_m)$.
-
-% Formalmente, considere um alfabeto $A$ de cardinalidade $m$, uma bijeção $f : A \to \mathbb{Z}_m$ e uma transformação linear invertível $k : \mathbb{Z}_m^n \to \mathbb{Z}_m^n$, representada pela matriz chave $K \in GL_n(\mathbb{Z}_m) \subset \mathbb{M}^{n \times n}(\mathbb{Z}_m)$.
-
-% Para criptografar uma mensagem $M \in A^{n'}$, primeiro organiza-se $M$ em uma matriz $M' \in \mathbb{M}^{n \times \hat{n}}(A)$, preenchendo o final da mensagem (*padding*) até atingir comprimento $n \cdot \hat{n}$, se necessário, em que $\hat{n} = \lceil n'/n \rceil$ é o menor natural tal que $n\hat{n} \ge n'$. Em seguida, aplica-se $f$ componente a componente sobre $M'$, obtendo $f.\ M' \in \mathbb{M}^{n \times \hat{n}}(\mathbb{Z}_m)$. O passo que efetivamente cifra a mensagem consiste em aplicar a transformação linear $k$ a cada coluna (isto é, multiplicar à esquerda por $K$), resultando em $k(\ f.\ M'\ ) = K(\ f.\ M'\ ) \in \mathbb{M}^{n \times \hat{n}}(\mathbb{Z}_m)$. Por fim, retorna-se ao alfabeto original aplicando $f^{-1}$ a cada entrada.
-
-% Assim, a matriz cifrada enviada é dada por
-% \[
-% C = f^{-1} .\ (\ k\ (\ f.\ M'\ )\ ) \in \mathbb{M}^{n \times \hat{n}}(A).
-% \]
-% Para descriptografar a mensagem, o receptor realiza o caminho inverso aplicando $k^{-1}$ (multiplicação à esquerda por $K^{-1}$ módulo $m$), recuperando
-% \[
-% M' = f^{-1}.\ (\ k^{-1}\ (\ f.\ C\ )\ ).
-% \]
-
-%==================================================================================================================================
-
 \section{A cifra de Hill}
 
 Proposta por Lester S. Hill em 1929, a cifra representa um marco na história da criptografia por ser um dos primeiros sistemas práticos baseados em álgebra linear e aritmética modular. 
-Diferente das cifras clássicas de substituição monoalfabética (????), que substituem cada letra isoladamente e preservam a distribuição de frequência individual dos caracteres, a cifra de Hill opera sobre blocos de caracteres.
+Diferente das cifras clássicas de substituição monoalfabética (como as cifras de César, afim ou de substituição simples), que substituem cada letra isoladamente e preservam a distribuição de frequência individual dos caracteres, a cifra de Hill opera sobre blocos de caracteres.
 
-Esse método teve sua importância, pois foi um dos primeiros a esconder a frequência individual de cada letra na frase. Além disso, foi o primeiro método de criptografia que utilizou álgebra abstrata \cite{John-History}. Além disso, apesar de não ser usada na criptografia moderna, suas ideias foram utilizadas por outros métodos, como ...\#\#\#???
+Esse método teve sua importância, pois foi um dos primeiros a esconder a frequência individual de cada letra na frase. Além disso, foi o primeiro método de criptografia que utilizou álgebra abstrata \cite{John-History}. Além disso, apesar de não ser usada na criptografia moderna, suas ideias foram utilizadas por outros métodos, como a propriedade de difusão formulada por Claude Shannon e as camadas lineares de mistura (a exemplo da operação MixColumns no Advanced Encryption Standard)
 
 \subsection{Funcionamento}
 
-Na cifra de Hill o remetente e o destinatário compartilham previamente uma matriz $K$ que será a chave. O processo consiste em converter as letras da mensagem em números, agrupá-las em vetores de tamanho $n$ e embaralhar cada vetor por meio de uma multiplicação matricial módulo $m$. Para desfazer o embaralhamento e recuperar a mensagem original, o receptor multiplica os blocos cifrados pela matriz inversa módulo $m$. Note que o tamanho do alfabeto não necessariamente é primo, ainda que isso aumente a quantidade de matrizes invertíveis.
+Na cifra de Hill o remetente e o destinatário compartilham previamente uma matriz $K$ que será a chave. O processo consiste em converter as letras da mensagem em números, agrupá-las em vetores de tamanho $n$ e embaralhar cada vetor por meio de uma multiplicação matricial módulo $m$. Para desfazer o embaralhamento e recuperar a mensagem original, o receptor multiplica os blocos cifrados pela matriz inversa módulo $m$. Note que o tamanho do alfabeto não necessariamente é primo, ainda que isso aumente a quantidade de matrizes inversíveis.
 
-Formalmente, considere um alfabeto $A$ de tamanho $m$, uma bijeção $f : A \to \mathbb{Z}_m$, e uma transformação linear invertível $k : \mathbb{Z}_m^n \to \mathbb{Z}_m^n$, representada pela matriz chave $K \in \mathbb{M}^{n \times n}(\mathbb{Z}_m)$.
+Formalmente, considere um alfabeto $A$ de tamanho $m$, uma bijeção $f : A \to \mathbb{Z}_m$, e uma transformação linear inversível $k : \mathbb{Z}_m^n \to \mathbb{Z}_m^n$, representada pela matriz chave $K \in \mathbb{M}^{n \times n}(\mathbb{Z}_m)$.
 
-Para criptografar uma mensagem $M \in A^{n'}$, primeiro se organiza $M$ em uma matriz $M' \in \mathbb M^{n \times \hat n}(\mathbb Z _p)$, aumentando o tamanho de $M$ para $n\cdot \hat n$ se necessário ($\hat n$ é o menor natural tal que $n\hat n \ge n'$). Então se aplica f a cada componente de $M'$. o passo que realmente criptografa a mensagem é aplicar a transformação $k$ a mensagem, obtendo $k ( f. M' ) \in \mathbb{M}^{n\times \hat n}(\mathbb{Z}_p)$. Por fim, ainda que opcional, pode-se retornar ao alfabeto original aplicando a inversa de $f$ a cada componente. 
+Para criptografar uma mensagem $M \in A^{n'}$, primeiro se organiza $M$ em uma matriz $M' \in \mathbb M^{n \times \hat n}(A)$, aumentando o tamanho de $M$ para $n\cdot \hat n$ se necessário ($\hat n$ é o menor natural tal que $n\hat n \ge n'$). Então se aplica f a cada componente de $M'$. O passo que realmente se criptografa a mensagem é aplicar a transformação $k$ ao texto, obtendo $k ( f. M' ) \in \mathbb{M}^{n\times \hat n}(\mathbb{Z}_m)$. Por fim, ainda que opcional, pode-se retornar ao alfabeto original aplicando a inversa de $f$ a cada componente. 
 
-Assim a mensagem enviada é $C = f^{-1} .\ (\ k\ (\ f.\ M'\ )\ )$. Para descriptografar a mensagem, o receptor realiza o caminho inverso, ou seja, $M' = f^{-1}.\ (\ k^{-1}\ (\ f.\ C\ )\ )$.
+Assim a mensagem enviada é $C = f^{-1} .\ (\ K\ (\ f.\ M'\ )\ )$. Para descriptografar a mensagem, o receptor realiza o caminho inverso, ou seja, $M' = f^{-1}.\ (\ K\ \backslash\  (\ f.\ C\ )\ )$.
 
-\subsubsection{Diferença entre $m$ primo e composto}
+\subsection{Diferença entre alfabeto de tamanho primo e composto}
 
-A escolha do tamanho $m$ do alfabeto determina diretamente a estrutura algébrica subjacente à cifra de Hill: quando $m = p$ é primo, o conjunto $\mathbb{Z}_p$ forma um \textbf{corpo finito}, enquanto para $m$ composto, $\mathbb{Z}_m$ constitui apenas um \textbf{anel comutativo com divisores de zero}.
+Quando $m$ é primo, o conjunto $\mathbb{Z}_m$ forma um corpo finito, enquanto que, quando $m$ é composto, $\mathbb{Z}_m$ constitui apenas um \textbf{anel comutativo com divisores de zero}. Essa escolha modifica a condição para a chave ser inversível, a densidade de chaves possíveis e a implementação dos algoritmos.
 
-Essa distinção afeta três aspectos centrais do sistema. Primeiramente, há a \textbf{condição de invertibilidade da matriz chave}. Sobre um corpo $\mathbb{Z}_p$, uma matriz $K \in \mathbb{M}^{n \times n}(\mathbb{Z}_p)$ é invertível se, e somente se, $\det(K) \not\equiv 0 \pmod{p}$. Já em um anel $\mathbb{Z}_m$ com $m$ composto, não basta que o determinante seja não nulo; exige-se que $\det(K)$ seja uma unidade em $\mathbb{Z}_m$, isto é, $\operatorname{mdc}(\det(K), m) = 1$, pois matrizes cujo determinante compartilhe fatores primos com $m$ não possuem inversa.
+Para $K\in \mathbb M ^{n\times n}(\mathbb Z_m)$ ser inversível é necessário que o determinante seja uma unidade de $\mathbb Z_m$. Assim, quando p é primo, qualquer matriz de determinante não nulo pode ser chave, enquanto que, quando composto, existem restrições extras. Isso leva à variação da densidade. 
 
-Em segundo lugar, altera-se a \textbf{densidade e a cardinalidade do espaço de chaves} $GL_n(\mathbb{Z}_m)$. Para $m = p$ primo, existem $\prod_{j=0}^{n-1} (p^n - p^j)$ matrizes invertíveis, de modo que a proporção de matrizes válidas dentre todas as $p^{n^2}$ possíveis é $\prod_{j=1}^{n} (1 - p^{-j})$. Quando $m = \prod_{i=1}^k p_i^{a_i}$ é composto, pelo Teorema Chinês dos Restos essa proporção cai para $\prod_{i=1}^k \prod_{j=1}^n (1 - p_i^{-j})$, pois $K$ precisa ser simultaneamente invertível módulo cada fator primo $p_i$. Assim, alfabetos com muitos fatores primos pequenos (como o alfabeto latino padrão de $m = 26 = 2 \cdot 13$) reduzem a fração de matrizes invertíveis e facilitam a filtragem de candidatos em ataques de força bruta.
+Para $m = p$ primo, existem $\prod_{j=0}^{n-1} (p^n - p^j)$ matrizes inversíveis, de modo que a proporção de matrizes válidas dentre todas as $p^{n^2}$ possíveis é $\prod_{j=1}^{n} (1 - p^{-j})$. Já quando é composto, pelo teorema chinês dos restos, $GL_n(\mathbb{Z}_m) \cong \prod_{i=1}^k GL_n(\mathbb{Z}_{p_i^{a_i}}) \impliedby m = \prod_{i=1}^k p_i^{a_i}$. Logo a densidade cai para $\prod_{i=1}^k \prod_{j=1}^n (1 - p_i^{-j})$. Logo, para valores de $m$ com fatores primos muito pequenos tem-se poucas matrizes inversíveis em relação à quantidade total.
 
-Por fim, há impacto nos \textbf{algoritmos e na estabilidade da resolução de sistemas lineares}. Em $\mathbb{Z}_p$, todo elemento não nulo admite inverso multiplicativo, permitindo aplicar diretamente eliminação gaussiana padrão ou fatorações matriciais para inverter $K$ e resolver sistemas lineares (tanto na geração de chaves quanto em ataques de texto claro conhecido). Em $\mathbb{Z}_m$ composto, a presença de divisores de zero impede divisões arbitrárias durante o escalonamento, exigindo o cálculo de inversas via matriz adjunta ($K^{-1} \equiv \det(K)^{-1} \operatorname{adj}(K) \pmod{m}$) ou a resolução independente módulo cada potência de primo $p_i^{a_i}$ seguida da reconstrução pelo Teorema Chinês dos Restos.
+Por fim, os algoritmos para inversão de matrizes quando $m$ é primo são mais simples, pois qualquer elemento não nulo possui inverso. Isso simplifica a implementação e permite a eliminação Gaussiana de maneira simples. Já quando $\mathbb Z_m$ não é um corpo, o cálculo da matriz inversa se torna mais complexo de ser implementado, mas ainda sendo possível.
 
 \subsection{Implementação}
 
-A cifra de Hill foi implementada na linguagem Julia utilizando o pacote \emph{AbstractAlgebra} para manipular diretamente as estruturas algébricas necessárias. A função \emph{create\_hill} recebe o alfabeto $A$, verifica se não há caracteres repetidos e define o corpo finito  $ \mathbb{F}_p $ (onde $p$ é o tamanho do alfabeto, exigindo que seja primo nessa abordagem), 
-retornando as funções de criptografia e descriptografia, além do próprio corpo $ \mathbb{F}_p $.
+A cifra de Hill foi implementada na linguagem Julia utilizando o pacote \emph{AbstractAlgebra} para manipular diretamente as estruturas algébricas necessárias. A função \emph{create\_hill} recebe o alfabeto $A$, verifica se não há caracteres repetidos e define o corpo finito  $ \mathbb{F}_p $, exigindo $m=p$ primo, 
+retornando as funções de criptografia e descriptografia, além do próprio corpo $ \mathbb{F}_p$.
 
 A bijeção $f : A \to \mathbb{F}_p$ e sua inversa $f^{-1}$ são realizadas pelas funções auxiliares \emph{char\_to\_elem} e \emph{elem\_to\_char}, que mapeiam os caracteres para os elementos de $\mathbb{F}_p$ por meio de um dicionário de índices.
 
 O processo de cifragem na função \emph{encrypt} foi feito tal como descrito na seção anterior, Convertendo para $\mathbb F_p$ e Preenchimento para compatibilidade de tamanho, reorganizando numa matriz aplicando a transformação e então retornando o texto cifrado.
-De forma análoga, a função \emph{decrypt} converte o texto cifrado em elementos de $\mathbb{F}_p$, remonta a matriz de blocos e recupera a mensagem original multiplicando-a pela matriz inversa $K^{-1}$ previamente fornecida.
+De forma análoga, a função \emph{decrypt} converte o texto cifrado em elementos de $\mathbb{F}_p$, remonta a matriz de blocos e recupera a mensagem original resolvendo o sistema linear $f.\ M' = K\ \backslash\ (f.\ C)$.
