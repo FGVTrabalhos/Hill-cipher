@@ -1,18 +1,10 @@
 \section{Ataques}
 
-A depender da dimensão do bloco $n$ e do módulo $m$, a cifra de Hill torna-se vulnerável a ataques de força bruta. Pelo Teorema Chinês dos Restos, dado $\displaystyle m = \prod_{i=1}^k p_i^{a_i}$ com $a_i \in \mathbb{N}^*$, temos o isomorfismo
-\[
-GL_n(\mathbb{Z}_m) \cong \prod_{i=1}^k GL_n(\mathbb{Z}_{p_i^{a_i}}).
-\]
-Além disso, a cardinalidade de cada fator $GL_n(\mathbb{Z}_{p_i^{a_i}})$ é dada por $\displaystyle p_i^{n^2(a_i - 1)} \prod_{j=0}^{n-1} (p_i^n - p_i^j)$. Logo, o tamanho total do espaço de chaves é
-\[
-|GL_n(\mathbb{Z}_m)| = \prod_{i=1}^k p_i^{n^2(a_i - 1)} \prod_{j=0}^{n-1} (p_i^n - p_i^j).
-\]
-Quando $n$ e $p_i^{a_i}$ são pequenos o espaço de busca torna-se reduzido o suficiente para viabilizar a busca exaustiva.
+A depender da dimensão do bloco $n$ e do módulo $m$, a cifra de Hill torna-se vulnerável a ataques de força bruta. Como visto na seção anterior sobre o tamanho do alfabeto, quando $m$ é composto, o Teorema Chinês dos Restos fatora o espaço de chaves nos módulos de suas potências primas ($GL_n(\mathbb{Z}_m) \cong \prod_{i=1}^k GL_n(\mathbb{Z}_{p_i^{a_i}})$). Isso não apenas reduz a densidade de matrizes inversíveis em relação ao caso primo, mas também permite que o atacante quebre a chave independentemente em cada fator primo menor, reduzindo drasticamente o espaço de busca e viabilizando uma busca exaustiva quando $n$ ou os fatores $p_i$ são pequenos.
 
 Embora oculte a frequência de caracteres isolados, a cifra de Hill preserva a distribuição estatística de blocos de tamanho $n$ ($n$-gramas). Portanto, para valores pequenos de $n$ e textos suficientemente longos, a cifra permanece suscetível à análise de frequência aplicada diretamente aos blocos cifrados. Para blocos maiores, ainda é possível realizar um ataque estatístico linha a linha (dividir para conquistar), testando possíveis linhas de $K^{-1}$ e medindo o índice de coincidência dos caracteres resultantes até reconstruir a chave sem depender da frequência conjunta do bloco inteiro.
 
-Por ser puramente linear, a principal fragilidade da cifra de Hill são os ataques de texto claro conhecido. Se o atacante interceptar $n$ blocos de texto claro e seus respectivos blocos cifrados ($n^2$ caracteres), ele pode recuperar a chave resolvendo um sistema linear simples. Organizando os caracteres nas matrizes quadradas $P, C \in M_n(A)$. Caso a matriz $g.\ P \in M_n(\mathbb{Z}_m)$ seja inversível para uma bijeção conhecida $g : A \to \mathbb{Z}_m$, recupera-se a matriz chave por $K = (\ g.\ C\ )\ /\ (\ g.\ P\ )$.
-Caso $g.P$ não seja inversível em $\mathbb{Z}_m$, basta capturar blocos adicionais de modo que $P', C' \in M_{n \times r}(A)$ com $r > n$, sejam tais que $g.P'$ uma inversa à direita.
+Por ser puramente linear, a principal fragilidade da cifra de Hill são os ataques de texto claro conhecido. Se o atacante interceptar $n$ blocos de texto claro e seus respectivos blocos cifrados ($n^2$ caracteres), ele pode recuperar a chave resolvendo um sistema linear simples, organizando os caracteres nas matrizes quadradas $P, C \in M_n(A)$. Caso a matriz $g.\ P \in M_n(\mathbb{Z}_m)$ seja inversível para uma bijeção conhecida $g : A \to \mathbb{Z}_m$, recupera-se a matriz chave por $K = (\ g.\ C\ )\ /\ (\ g.\ P\ )$.
+Caso $g.P$ não seja inversível em $\mathbb{Z}_m$, basta capturar blocos adicionais de modo que $P', C' \in M_{n \times r}(A)$, com $r > n$, sejam tais que $g.P'$ possua uma inversa à direita.
 
 Na prática, essas técnicas costumam ser combinadas. A análise de frequência de blocos permite inferir trechos prováveis do texto claro, reduzindo o espaço de busca das entradas da matriz $K$ e viabilizando uma força bruta direcionada para os parâmetros restantes. Além disso, vale destacar que, uma vez encontrada a chave secreta $K$, toda a comunicação passada e futura cifrada com aquela mesma chave fica integralmente comprometida.
