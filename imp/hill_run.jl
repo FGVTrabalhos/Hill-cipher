@@ -50,7 +50,7 @@ end
 
 alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ,01?.'!\n"
 msg = [
-    "The bird of Hermes is my name, eating my wings to make me tame.",
+    "Learn new things is a amazing thing.",
     "Muito obrigado!"
 ]
 
