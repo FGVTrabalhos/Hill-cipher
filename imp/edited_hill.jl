@@ -1,7 +1,9 @@
 include(joinpath(@__DIR__, "basic_hill.jl"))
 
 function create_edited_hill(alphabet::String, s, Q, P)
-    encrypt, decrypt, Fₚ = create_hill(alphabet)
+    chars = collect(alphabet)
+    @assert allunique(chars) "O alfabeto não pode conter caracteres repetidos."
+    Fₚ = GF(length(chars))
 
     ok, Q⁻¹_T = can_solve_with_solution(transpose(Q), identity_matrix(Fₚ, ncols(Q)); side = :right)
     @assert ok "A matriz Q não possui inversa à esquerda em Fₚ."
@@ -39,7 +41,8 @@ function create_edited_hill(alphabet::String, s, Q, P)
         for i in 1:chunk_size:length(chars)
             K, _ = newer(Q, P, Q⁻¹, P⁻¹, Fₚ)
             submsg = String(chars[i:min(i + chunk_size - 1, end)])
-            write(out, encrypt(submsg, K))
+            encrypt, _, _ = create_hill(alphabet, K)
+            write(out, encrypt(submsg))
         end
 
         return String(take!(out))
@@ -58,7 +61,8 @@ function create_edited_hill(alphabet::String, s, Q, P)
         for i in 1:enc_chunk_size:length(chars)
             _, K⁻¹ = newer(Q, P, Q⁻¹, P⁻¹, Fₚ)
             subenc = String(chars[i:min(i + enc_chunk_size - 1, end)])
-            write(out, decrypt(subenc, K⁻¹))
+            _, decrypt, _ = create_hill(alphabet, identity_matrix(Fₚ, 1); K⁻¹ = K⁻¹)
+            write(out, decrypt(subenc))
         end
 
         return String(take!(out))

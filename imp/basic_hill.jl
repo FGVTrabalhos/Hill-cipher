@@ -1,12 +1,17 @@
 using AbstractAlgebra
 using Random
 
-function create_hill(alphabet::String)
+function create_hill(alphabet::String, K; K⁻¹ = nothing)
     chars = collect(alphabet)
     alphabet_size = length(chars)
     @assert allunique(chars) "O alfabeto não pode conter caracteres repetidos."
     Fₚ = GF(alphabet_size)
 
+    if isnothing(K⁻¹)
+        ok, K⁻¹_T = can_solve_with_solution(transpose(K), identity_matrix(Fₚ, ncols(K)); side = :right)
+        @assert ok "A matriz Q não possui inversa à esquerda em Fₚ."
+        K⁻¹ = transpose(K⁻¹_T)
+    end
     char_to_idx = Dict(c => i - 1 for (i, c) in enumerate(chars))
     rng = RandomDevice()
 
@@ -26,7 +31,7 @@ function create_hill(alphabet::String)
         return String(map(elem_to_char, v))
     end
 
-    function encrypt(msg::String, K)::String
+    function encrypt(msg::String)::String
         K_cols = ncols(K)
 
         digits = [char_to_elem(c) for c in msg]
@@ -39,7 +44,7 @@ function create_hill(alphabet::String)
         return matrix_to_str(M)
     end
 
-    function decrypt(msg::String, K⁻¹)::String
+    function decrypt(msg::String)::String
         K_cols = ncols(K⁻¹)
         digits = [char_to_elem(c) for c in msg]
         digits_Fp = matrix(Fₚ, reshape(digits, K_cols, cld(length(digits), K_cols)))
